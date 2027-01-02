@@ -1168,7 +1168,7 @@ Specification for TensorBoard logger.
 | Name | Type | Description | Default |
 |------|------|-------------|---------|
 | `log_dir` | `str` | Directory where TensorBoard logs will be saved. If `overwrite` is `False`, new logs will be saved to `{log_dir}_1`, and so on. | `'logs/run'` |
-| `log_interval` | `int` | Interval (in steps) at which logs are written. Default is 10. | `1` |
+| `log_interval` | `int` | Interval (in steps) at which logs are written. Default is 1. | `1` |
 | `overwrite` | `bool` | Whether to overwrite existing logs in the directory. Default is False. | `False` |
 
 ### AbstractLoggerSpec
