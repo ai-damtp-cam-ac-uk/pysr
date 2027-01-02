@@ -442,11 +442,13 @@ Let's look at them below.
 
   *Default:* `0.129`
 
-* **`probability_negate_constant`**
+* **`probability_flip_constant_sign`**
 
-  Probability of negating a constant in the equation when mutating it.
+  Probability of flipping the sign of a constant when mutating it. The
+  deprecated `probability_negate_constant` sets this to
+  `1 - probability_negate_constant`.
 
-  *Default:* `0.00743`
+  *Default:* `0.99257`
 
 * **`skip_mutation_failures`**
 
@@ -1181,11 +1183,14 @@ Abstract base class for logger specifications.
 
 ### ConstantMutation
 
-`ConstantMutation(perturbation_factor: 'float' = 0.086, probability_negate: 'float' = 0.01) -> None`
+`ConstantMutation(perturbation_factor: 'float' = 0.086, probability_negate: 'InitVar[float | None]' = None, probability_flip_sign: 'float' = 0.99) -> None`
 
 Perturb a constant.
 
 SymbolicRegression.jl default weight: `0.0346`.
+
+`probability_flip_sign` is the probability of flipping the constant's sign.
+The deprecated `probability_negate` sets it to `1 - probability_negate`.
 
 Defaults match SymbolicRegression.jl.
 
